@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SosyalBaba — Türkiye’nin Yeni Nesil Sosyal Meydanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=1" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sol Navigasyon -->
+    <aside class="sidebar-left">
+      <div class="brand" onclick="App.go('feed')">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="sbGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="55%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#sbGrad)"/>
+            <path d="M12 15.5C12 13.567 13.567 12 15.5 12H24.5C26.433 12 28 13.567 28 15.5V21.5C28 23.433 26.433 25 24.5 25H18.5L13.5 29V24.6C12.57 23.87 12 22.75 12 21.5V15.5Z" fill="white" fill-opacity="0.96"/>
+            <circle cx="17" cy="18.5" r="1.6" fill="#6366f1"/>
+            <circle cx="23" cy="18.5" r="1.6" fill="#a855f7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Sosyal<span>Baba</span></span>
+          <span class="brand-tag">Sosyal Meydan</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="main-nav">
+        <button class="nav-item active" data-view="feed" onclick="App.go('feed')">
+          <span class="nav-icon">🏠</span>
+          <span>Ana Akış</span>
+        </button>
+        <button class="nav-item" data-view="explore" onclick="App.go('explore')">
+          <span class="nav-icon">🧭</span>
+          <span>Keşfet</span>
+        </button>
+        <button class="nav-item" data-view="notifications" onclick="App.go('notifications')">
+          <span class="nav-icon">🔔</span>
+          <span>Bildirimler</span>
+          <span class="nav-badge hidden" id="badge-notifs">0</span>
+        </button>
+        <button class="nav-item" data-view="messages" onclick="App.go('messages')">
+          <span class="nav-icon">💬</span>
+          <span>Mesajlar</span>
+          <span class="nav-badge hidden" id="badge-msgs">0</span>
+        </button>
+        <button class="nav-item" data-view="bookmarks" onclick="App.go('bookmarks')">
+          <span class="nav-icon">🔖</span>
+          <span>Kaydedilenler</span>
+        </button>
+        <button class="nav-item" data-view="profile" onclick="App.goProfile()">
+          <span class="nav-icon">👤</span>
+          <span>Profilim</span>
+        </button>
+      </nav>
+
+      <button class="btn-compose-primary" onclick="App.focusComposer()">
+        <span>✨</span>
+        <span>Gönderi Paylaş</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="theme-toggle" onclick="App.toggleTheme()" title="Tema Değiştir">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Açık Tema</span>
+        </button>
+        <div id="auth-card" class="auth-card"></div>
+      </div>
+    </aside>
+
+    <!-- Orta Ana Alan -->
+    <main class="main-column">
+      <!-- Mobil Üst Bar -->
+      <header class="mobile-header">
+        <div class="brand-mini" onclick="App.go('feed')">
+          <span class="brand-name">Sosyal<span>Baba</span></span>
+        </div>
+        <div class="mobile-actions">
+          <button class="icon-btn" onclick="App.toggleTheme()" title="Tema">🌓</button>
+          <button class="icon-btn" id="mobile-auth-btn" onclick="App.openAuthModal()">👤</button>
+        </div>
+      </header>
+
+      <!-- Dinamik İçerik Alanı -->
+      <div id="view-container"></div>
+    </main>
+
+    <!-- Sağ Keşif & Gündem Alanı -->
+    <aside class="sidebar-right">
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="global-search" placeholder="SosyalBaba'da ara..." autocomplete="off" />
+        <button class="search-clear hidden" id="search-clear" onclick="App.clearSearch()">✕</button>
+      </div>
+
+      <div class="widget-card" id="quick-demo-widget"></div>
+
+      <div class="widget-card">
+        <div class="widget-head">
+          <h3>🔥 Gündemdekiler</h3>
+          <span class="widget-sub">Canlı</span>
+        </div>
+        <div id="trends-list" class="trends-list"></div>
+      </div>
+
+      <div class="widget-card">
+        <div class="widget-head">
+          <h3>🌟 Kimi Takip Etmeli</h3>
+        </div>
+        <div id="who-to-follow" class="follow-list"></div>
+      </div>
+
+      <footer class="mini-footer">
+        SosyalBaba © 2026 • Hızlı, Yerli, Modern
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Mobil Alt Navigasyon -->
+  <nav class="mobile-bottom-nav">
+    <button class="mob-nav-btn active" data-view="feed" onclick="App.go('feed')">🏠</button>
+    <button class="mob-nav-btn" data-view="explore" onclick="App.go('explore')">🧭</button>
+    <button class="mob-nav-btn compose-fab" onclick="App.focusComposer()">＋</button>
+    <button class="mob-nav-btn" data-view="notifications" onclick="App.go('notifications')">🔔</button>
+    <button class="mob-nav-btn" data-view="messages" onclick="App.go('messages')">💬</button>
+  </nav>
+
+  <!-- Modallar -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" onclick="App.closeModal(event)">
+    <div id="modal-box" class="modal-box" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Hikaye Görüntüleyici -->
+  <div id="story-viewer" class="story-viewer hidden" onclick="App.closeStoryViewer()">
+    <div class="story-card" onclick="event.stopPropagation()" id="story-card-content"></div>
+  </div>
+
+  <!-- Görsel Lightbox -->
+  <div id="lightbox" class="lightbox hidden" onclick="App.closeLightbox()">
+    <img id="lightbox-img" src="" alt="Önizleme" />
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/app.js?v=1"></script>
+</body>
+</html>
